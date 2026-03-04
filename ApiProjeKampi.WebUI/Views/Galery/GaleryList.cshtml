@@ -1,0 +1,266 @@
+@model List<ResultGaleryDto>
+@{
+    ViewData["Title"] = "GaleryList";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<style>
+    .galery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .galery-card {
+        position: relative;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+        background: #fff;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .galery-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+    }
+
+    .galery-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .galery-overlay {
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.55);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        opacity: 0;
+        transition: opacity 0.25s;
+    }
+    .galery-card:hover .galery-overlay {
+        opacity: 1;
+    }
+
+    .galery-overlay .galery-title {
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: center;
+        padding: 0 10px;
+        margin-bottom: 4px;
+    }
+
+    .galery-overlay .galery-actions {
+        display: flex;
+        gap: 10px;
+    }
+    .galery-overlay .galery-actions .btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        padding: 0;
+        border: none;
+        transition: transform 0.15s;
+    }
+    .galery-overlay .galery-actions .btn:hover {
+        transform: scale(1.15);
+    }
+</style>
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">Galeri Listesi</h4>
+                        <button class="btn btn-primary btn-sm" data-toggle="modal" data-target="#createModal">
+                            <i class="fa fa-plus mr-1"></i> Yeni Ekle
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="galery-grid">
+                            @if (Model != null)
+                            {
+                                @foreach (var item in Model)
+                                {
+                                    <div class="galery-card">
+                                        <img src="@item.ImageUrl" alt="@item.Title">
+                                        <div class="galery-overlay">
+                                            <span class="galery-title">@(item.Title ?? "Galeri Resmi")</span>
+                                            <div class="galery-actions">
+                                                <button class="btn btn-warning text-white btn-edit"
+                                                        data-id="@item.GaleryId"
+                                                        title="Güncelle">
+                                                    <i class="fa fa-pencil-alt"></i>
+                                                </button>
+                                                <button class="btn btn-danger btn-delete"
+                                                        data-id="@item.GaleryId"
+                                                        data-title="@(item.Title ?? "Bu resim")"
+                                                        title="Sil">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Ekleme Modal -->
+<div class="modal fade" id="createModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <form asp-action="CreateGalery" asp-controller="Galery" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title">Yeni Galeri Resmi Ekle</h5>
+                    <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Başlık</label>
+                        <input type="text" name="Title" class="form-control" placeholder="Resim başlığı (opsiyonel)">
+                    </div>
+                    <div class="form-group">
+                        <label>Resim URL</label>
+                        <input type="text" name="ImageUrl" class="form-control" placeholder="https://..." required>
+                    </div>
+                    <div id="createPreview" class="mt-2" style="display:none;">
+                        <img id="createPreviewImg" src="" alt="Önizleme" style="max-width:100%;max-height:200px;border-radius:8px;object-fit:cover;">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">İptal</button>
+                    <button type="submit" class="btn btn-primary">Ekle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Güncelleme Modal -->
+<div class="modal fade" id="updateModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <form asp-action="UpdateGalery" asp-controller="Galery" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title">Galeri Resmi Güncelle</h5>
+                    <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="GaleryId" id="updateId">
+                    <div class="form-group">
+                        <label>Başlık</label>
+                        <input type="text" name="Title" id="updateTitle" class="form-control" placeholder="Resim başlığı (opsiyonel)">
+                    </div>
+                    <div class="form-group">
+                        <label>Resim URL</label>
+                        <input type="text" name="ImageUrl" id="updateImageUrl" class="form-control" placeholder="https://..." required>
+                    </div>
+                    <div id="updatePreview" class="mt-2" style="display:none;">
+                        <img id="updatePreviewImg" src="" alt="Önizleme" style="max-width:100%;max-height:200px;border-radius:8px;object-fit:cover;">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">İptal</button>
+                    <button type="submit" class="btn btn-warning text-white">Güncelle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Silme Onay Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Silme Onayı</h5>
+                <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <p><strong id="deleteItemName"></strong> silinecek. Onaylıyor musunuz?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">İptal</button>
+                <a id="deleteConfirmBtn" href="#" class="btn btn-danger">Sil</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Ekleme önizleme
+    document.querySelector('#createModal input[name="ImageUrl"]').addEventListener('input', function () {
+        var preview = document.getElementById('createPreview');
+        var img = document.getElementById('createPreviewImg');
+        if (this.value) {
+            img.src = this.value;
+            preview.style.display = 'block';
+        } else {
+            preview.style.display = 'none';
+        }
+    });
+
+    // Güncelleme önizleme
+    document.getElementById('updateImageUrl').addEventListener('input', function () {
+        var preview = document.getElementById('updatePreview');
+        var img = document.getElementById('updatePreviewImg');
+        if (this.value) {
+            img.src = this.value;
+            preview.style.display = 'block';
+        } else {
+            preview.style.display = 'none';
+        }
+    });
+
+    // Güncelleme butonları
+    document.querySelectorAll('.btn-edit').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var id = this.getAttribute('data-id');
+            fetch('/Galery/GetGaleryById?id=' + id)
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    document.getElementById('updateId').value = data.galeryId;
+                    document.getElementById('updateTitle').value = data.title || '';
+                    document.getElementById('updateImageUrl').value = data.imageUrl || '';
+                    var preview = document.getElementById('updatePreview');
+                    var img = document.getElementById('updatePreviewImg');
+                    if (data.imageUrl) {
+                        img.src = data.imageUrl;
+                        preview.style.display = 'block';
+                    } else {
+                        preview.style.display = 'none';
+                    }
+                    $('#updateModal').modal('show');
+                });
+        });
+    });
+
+    // Silme butonları
+    document.querySelectorAll('.btn-delete').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var id = this.getAttribute('data-id');
+            var title = this.getAttribute('data-title');
+            document.getElementById('deleteItemName').textContent = title;
+            document.getElementById('deleteConfirmBtn').href = '/Galery/DeleteGalery?id=' + id;
+            $('#deleteModal').modal('show');
+        });
+    });
+</script>

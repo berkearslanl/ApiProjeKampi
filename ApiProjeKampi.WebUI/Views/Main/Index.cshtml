@@ -1,0 +1,406 @@
+﻿@model CreateReservationDto
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+@await Component.InvokeAsync("_MainHeadComponentPartial")
+
+<body class="index-page">
+    @await Component.InvokeAsync("_MainNavbarComponentPartial")
+
+    <main class="main">
+        @await Component.InvokeAsync("_MainFeatureComponentPartial")
+
+        @await Component.InvokeAsync("_MainAboutComponentPartial")
+
+        @await Component.InvokeAsync("_MainServiceComponentPartial")
+
+        @await Component.InvokeAsync("_MainStatsComponentPartial")
+
+        @await Component.InvokeAsync("_MainMenuComponentPartial")
+
+        @await Component.InvokeAsync("_MainTestimonialComponentPartial")
+
+        @await Component.InvokeAsync("_MainEventComponentPartial")
+
+        @await Component.InvokeAsync("_MainChefComponentPartial")
+
+
+
+        <!-- Book A Table Section -->
+        <section id="book-a-table" class="book-a-table section">
+
+            <!-- Section Title -->
+            <div class="container section-title" data-aos="fade-up">
+                <h2>Rezervasyon Paneli</h2>
+                <p><span>Sizleri Ağırlamak İçin</span> <span class="description-title">Sabırsızlanıyoruz!<br></span></p>
+            </div><!-- End Section Title -->
+
+            <div class="container">
+
+                <div class="row g-0" data-aos="fade-up" data-aos-delay="100">
+
+                    <div class="col-lg-4 reservation-img" style="background-image: url(/yummy-red-1.0.0/assets/img/reservation.jpg);"></div>
+
+                    <div class="col-lg-8 d-flex align-items-center reservation-form-bg" data-aos="fade-up" data-aos-delay="200">
+                        <form method="post" role="form" class="php-email-form">
+                            <div class="row gy-4">
+                                <div class="col-lg-4 col-md-6">
+                                    <input type="text" asp-for="NameSurname" class="form-control" id="name" placeholder="Adınız Soyadınız" required="">
+                                </div>
+                                <div class="col-lg-4 col-md-6">
+                                    <input type="email" class="form-control" asp-for="Email" id="email" placeholder="Mail Adresiniz" required="">
+                                </div>
+                                <div class="col-lg-4 col-md-6">
+                                    <input type="text" class="form-control" asp-for="Phone" id="phone" placeholder="Telefon Numaranız" required="">
+                                </div>
+                                <div class="col-lg-4 col-md-6">
+                                    <input type="date" asp-for="ReservationDate" class="form-control" id="date" placeholder="Tarih" required="">
+                                </div>
+                                <div class="col-lg-4 col-md-6">
+                                    <input type="time" class="form-control" asp-for="ReservationTime" id="time" placeholder="Saat" required="">
+                                </div>
+                                <div class="col-lg-4 col-md-6">
+                                    <input type="number" class="form-control" asp-for="CountOfPeople" id="people" placeholder="Kişi Sayısı" required="">
+                                </div>
+                            </div>
+
+                            <div class="form-group mt-3">
+                                <textarea class="form-control" asp-for="Message" rows="5" placeholder="Varsa eklemek istedikleriniz"></textarea>
+                            </div>
+
+                            <div class="text-center mt-3">
+                                <button type="submit">Rezervasyon Yap</button>
+                            </div>
+                        </form>
+                    </div><!-- End Reservation Form -->
+
+                </div>
+
+            </div>
+
+        </section><!-- /Book A Table Section -->
+
+        @await Component.InvokeAsync("_MainGaleryComponentPartial")
+
+        @await Component.InvokeAsync("_MainContactComponentPartial")
+
+    </main>
+    @await Component.InvokeAsync("_MainFooterComponentPartial")
+
+    <!-- Floating Chat Widget -->
+    <style>
+        #fc-toggle {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ce1212, #a00e0e);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 24px;
+            box-shadow: 0 4px 20px rgba(206, 18, 18, 0.4);
+            z-index: 9999;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        #fc-toggle:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 28px rgba(206, 18, 18, 0.55);
+        }
+
+        #fc-widget {
+            display: none;
+            position: fixed;
+            bottom: 90px;
+            left: 24px;
+            width: 380px;
+            height: 500px;
+            z-index: 9998;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            flex-direction: column;
+            background: #0d0f14;
+            border-radius: 16px;
+            border: 1px solid #252836;
+            overflow: hidden;
+            box-shadow: 0 12px 48px rgba(0,0,0,0.5);
+            animation: fcSlideUp 0.25s ease-out;
+        }
+        #fc-widget.fc-open { display: flex; }
+
+        @@keyframes fcSlideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #fc-widget .fc-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            background: #13161e;
+            border-bottom: 1px solid #252836;
+            flex-shrink: 0;
+        }
+        #fc-widget .fc-avatar {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #ce1212, #a00e0e);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; color: #fff; flex-shrink: 0;
+        }
+        #fc-widget .fc-header-title {
+            margin: 0; font-size: 14px; font-weight: 600; color: #e2e8f7;
+        }
+        #fc-widget .fc-status {
+            display: flex; align-items: center; gap: 5px;
+            font-size: 11px; color: #6b7491; margin-top: 2px;
+        }
+        #fc-widget .fc-dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: #4ade80; box-shadow: 0 0 6px #4ade80;
+        }
+        #fc-widget .fc-close {
+            margin-left: auto; background: none; border: none;
+            color: #6b7491; font-size: 18px; cursor: pointer;
+            padding: 4px; line-height: 1;
+        }
+        #fc-widget .fc-close:hover { color: #e2e8f7; }
+
+        #fc-messages {
+            flex: 1; overflow-y: auto; padding: 16px;
+            display: flex; flex-direction: column; gap: 12px;
+            scroll-behavior: smooth;
+        }
+        #fc-messages::-webkit-scrollbar { width: 4px; }
+        #fc-messages::-webkit-scrollbar-track { background: transparent; }
+        #fc-messages::-webkit-scrollbar-thumb { background: #252836; border-radius: 4px; }
+
+        #fc-widget .fc-empty {
+            flex: 1; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            color: #6b7491; gap: 8px; padding: 32px 0;
+        }
+        #fc-widget .fc-empty-icon { font-size: 28px; opacity: 0.4; }
+        #fc-widget .fc-empty p { font-size: 13px; margin: 0; opacity: 0.6; }
+
+        #fc-widget .fc-msg {
+            display: flex; flex-direction: column; max-width: 82%;
+            animation: fcFadeUp 0.2s ease-out;
+        }
+        @@keyframes fcFadeUp {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        #fc-widget .fc-msg.user { align-self: flex-end; align-items: flex-end; }
+        #fc-widget .fc-msg.ai { align-self: flex-start; align-items: flex-start; }
+
+        #fc-widget .fc-msg-label {
+            font-size: 10px; color: #6b7491; margin-bottom: 4px;
+            letter-spacing: 0.04em; text-transform: uppercase;
+        }
+        #fc-widget .fc-msg-bubble {
+            padding: 10px 14px; border-radius: 14px;
+            font-size: 13px; line-height: 1.6; color: #e2e8f7;
+            white-space: pre-wrap; word-break: break-word;
+        }
+        #fc-widget .fc-msg.user .fc-msg-bubble {
+            background: linear-gradient(135deg, #1e3a6e, #1a2f5a);
+            border-bottom-right-radius: 4px;
+            border: 1px solid rgba(91,138,240,0.25);
+        }
+        #fc-widget .fc-msg.ai .fc-msg-bubble {
+            background: #1a1e2a;
+            border-bottom-left-radius: 4px;
+            border: 1px solid #252836;
+        }
+
+        #fc-typing {
+            display: none; align-self: flex-start;
+            padding: 10px 14px; background: #1a1e2a;
+            border: 1px solid #252836; border-radius: 14px;
+            border-bottom-left-radius: 4px; gap: 4px;
+            align-items: center;
+        }
+        #fc-typing.fc-visible { display: flex; }
+        #fc-widget .fc-typing-dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: #ce1212; animation: fcBounce 1.2s ease-in-out infinite;
+        }
+        #fc-widget .fc-typing-dot:nth-child(2) { animation-delay: 0.2s; background: #ff6b6b; }
+        #fc-widget .fc-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        @@keyframes fcBounce {
+            0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+            40% { transform: translateY(-5px); opacity: 1; }
+        }
+
+        #fc-widget .fc-input-area {
+            padding: 12px 14px; background: #13161e;
+            border-top: 1px solid #252836;
+            display: flex; gap: 8px; align-items: flex-end; flex-shrink: 0;
+        }
+        #fc-input {
+            flex: 1; background: #1a1e2a; border: 1px solid #252836;
+            border-radius: 10px; padding: 10px 14px; color: #e2e8f7;
+            font-family: inherit; font-size: 13px; outline: none;
+            resize: none; min-height: 40px; max-height: 80px;
+            line-height: 1.4; transition: border-color 0.2s;
+        }
+        #fc-input::placeholder { color: #6b7491; }
+        #fc-input:focus { border-color: rgba(206,18,18,0.5); }
+
+        #fc-send {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: linear-gradient(135deg, #ce1212, #a00e0e);
+            border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; transition: opacity 0.2s, transform 0.15s;
+        }
+        #fc-send:hover { opacity: 0.9; transform: scale(1.04); }
+        #fc-send:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+        #fc-send svg { pointer-events: none; }
+    </style>
+
+    <!-- Chat Toggle Button -->
+    <button id="fc-toggle" title="AI Asistan">
+        <i class="bi bi-chat-dots-fill"></i>
+    </button>
+
+    <!-- Chat Widget -->
+    <div id="fc-widget">
+        <div class="fc-header">
+            <div class="fc-avatar">✦</div>
+            <div>
+                <div class="fc-header-title">AI Asistan</div>
+                <div class="fc-status"><span class="fc-dot"></span><span>Çevrimiçi</span></div>
+            </div>
+            <button class="fc-close" id="fc-close-btn" title="Kapat">&times;</button>
+        </div>
+
+        <div id="fc-messages">
+            <div class="fc-empty" id="fc-empty">
+                <div class="fc-empty-icon">◎</div>
+                <p>Merhaba! Size nasıl yardımcı olabilirim?</p>
+            </div>
+            <div id="fc-typing">
+                <span class="fc-typing-dot"></span>
+                <span class="fc-typing-dot"></span>
+                <span class="fc-typing-dot"></span>
+            </div>
+        </div>
+
+        <div class="fc-input-area">
+            <input id="fc-input" type="text" placeholder="Bir şeyler yazın..." autocomplete="off" />
+            <button id="fc-send" title="Gönder">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    @await Component.InvokeAsync("_MainScriptsComponentPartial")
+
+    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.0/dist/browser/signalr.min.js"></script>
+    <script>
+        (function () {
+            const toggle = document.getElementById('fc-toggle');
+            const widget = document.getElementById('fc-widget');
+            const closeBtn = document.getElementById('fc-close-btn');
+            const messages = document.getElementById('fc-messages');
+            const typing = document.getElementById('fc-typing');
+            const input = document.getElementById('fc-input');
+            const sendBtn = document.getElementById('fc-send');
+            const emptyState = document.getElementById('fc-empty');
+            let bufEl = null;
+            let connStarted = false;
+
+            // Toggle widget
+            toggle.addEventListener('click', () => {
+                widget.classList.toggle('fc-open');
+                if (widget.classList.contains('fc-open')) {
+                    if (!connStarted) { startConn(); connStarted = true; }
+                    input.focus();
+                }
+            });
+            closeBtn.addEventListener('click', () => widget.classList.remove('fc-open'));
+
+            // SignalR
+            const conn = new signalR.HubConnectionBuilder()
+                .withUrl("/chathub")
+                .withAutomaticReconnect()
+                .build();
+
+            conn.on("ReceiveUserEcho", (text) => {
+                if (emptyState) emptyState.remove();
+                const msg = document.createElement('div');
+                msg.className = 'fc-msg user';
+                msg.innerHTML = '<div class="fc-msg-label">Sen</div><div class="fc-msg-bubble">' + escHtml(text) + '</div>';
+                messages.insertBefore(msg, typing);
+                messages.scrollTop = messages.scrollHeight;
+            });
+
+            conn.on("ReceiveToken", (token) => {
+                typing.classList.add('fc-visible');
+                if (!bufEl) {
+                    const msg = document.createElement('div');
+                    msg.className = 'fc-msg ai';
+                    const label = document.createElement('div');
+                    label.className = 'fc-msg-label';
+                    label.textContent = 'AI Asistan';
+                    bufEl = document.createElement('div');
+                    bufEl.className = 'fc-msg-bubble';
+                    bufEl.textContent = '';
+                    msg.appendChild(label);
+                    msg.appendChild(bufEl);
+                    messages.insertBefore(msg, typing);
+                }
+                bufEl.textContent += token;
+                messages.scrollTop = messages.scrollHeight;
+            });
+
+            conn.on("CompleteMessage", () => {
+                typing.classList.remove('fc-visible');
+                bufEl = null;
+                sendBtn.disabled = false;
+                messages.scrollTop = messages.scrollHeight;
+            });
+
+            function escHtml(s) {
+                return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            }
+
+            async function startConn() {
+                try { await conn.start(); }
+                catch (e) { console.error(e); setTimeout(startConn, 1500); }
+            }
+
+            async function send() {
+                const text = input.value.trim();
+                if (!text) return;
+                input.value = '';
+                bufEl = null;
+                sendBtn.disabled = true;
+                typing.classList.add('fc-visible');
+                messages.appendChild(typing);
+                await conn.invoke("SendMessage", text);
+            }
+
+            sendBtn.addEventListener('click', send);
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+            });
+        })();
+    </script>
+</body>
+
+</html>

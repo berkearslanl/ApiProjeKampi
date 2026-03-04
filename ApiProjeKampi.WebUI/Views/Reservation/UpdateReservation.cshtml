@@ -1,0 +1,49 @@
+﻿@model GetReservationByIdDto
+@{
+    ViewData["Title"] = "UpdateReservation";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Rezervasyon Güncelleme Sayfası</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="post">
+                            <input type="hidden" asp-for="ReservationId" />
+                            <input type="hidden" asp-for="Status" />
+                            <label>Ad Soyad</label>
+                            <input type="text" asp-for="NameSurname" class="form-control" />
+                            <br />
+                            <label>E-posta</label>
+                            <input type="text" asp-for="Email" class="form-control" />
+                            <br />
+                            <label>Telefon</label>
+                            <input type="tel" asp-for="Phone" class="form-control" />
+                            <br />
+                            <label>Tarih</label>
+                            <input type="date" asp-for="ReservationDate" class="form-control" />
+                            <br />
+                            <label>Saat</label>
+                            <input type="time" asp-for="ReservationTime" class="form-control" />
+                            <br />
+                            <label>Kişi Sayısı</label>
+                            <input type="number" asp-for="CountOfPeople" class="form-control" />
+                            <br />
+                            <label>Mesajınız</label>
+                            <textarea asp-for="Message" class="form-control"></textarea>
+                            <br />
+                            <button class="btn btn-outline-warning">Kaydet</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+

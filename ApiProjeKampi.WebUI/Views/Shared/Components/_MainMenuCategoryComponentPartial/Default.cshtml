@@ -1,0 +1,40 @@
+﻿@model List<ApiProjeKampi.WebUI.Dtos.CategoryDtos.ResultCategoryDto>
+<ul class="nav nav-tabs d-flex justify-content-center" data-aos="fade-up" data-aos-delay="100">
+    <li class="nav-item">
+        <a class="nav-link active show filter-btn" data-filter="all" href="#">
+            <h4>Tüm Menü</h4>
+        </a>
+    </li>
+    @foreach (var x in Model)
+    {
+        <li class="nav-item">
+            <a class="nav-link filter-btn" data-filter="@x.CategoryId" href="#">
+                <h4>@x.CategoryName</h4>
+            </a>
+        </li>
+    }
+</ul>
+
+
+<script>
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            // Aktif class güncelle
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active', 'show'));
+            this.classList.add('active', 'show');
+
+            const filter = this.getAttribute('data-filter');
+            const items = document.querySelectorAll('.menu-item');
+
+            items.forEach(item => {
+                if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+</script>

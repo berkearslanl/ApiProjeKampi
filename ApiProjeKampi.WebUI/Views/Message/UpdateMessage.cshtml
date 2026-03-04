@@ -1,0 +1,44 @@
+﻿@model GetMessageByIdDto
+@{
+    ViewData["Title"] = "UpdateMessage";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Mesaj Güncelleme Sayfası</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="post">
+                            <input type="hidden" asp-for="MessageId" />
+                            <input type="hidden" asp-for="IsRead" />
+                            <input type="hidden" asp-for="SendDate" />
+                            <label>Ad Soyad</label>
+                            <input type="text" asp-for="NameSurname" class="form-control" />
+                            <br />
+                            <label>Konu</label>
+                            <input type="text" asp-for="Subject" class="form-control" />
+                            <br />
+                            <label>Mail</label>
+                            <input type="text" asp-for="Email" class="form-control" />
+                            <br />
+                            <label>Mesaj İçeriği</label>
+                            <textarea asp-for="MessageDetail" class="form-control"></textarea>
+                            <br />
+                            <button class="btn btn-outline-warning">Kaydet</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+

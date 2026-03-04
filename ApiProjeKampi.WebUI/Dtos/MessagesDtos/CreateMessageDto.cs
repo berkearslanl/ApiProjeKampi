@@ -1,0 +1,13 @@
+﻿namespace ApiProjeKampi.WebUI.Dtos.MessagesDtos
+{
+    public class CreateMessageDto
+    {
+        public string NameSurname { get; set; }
+        public string Subject { get; set; }
+        public string Email { get; set; }
+        public string MessageDetail { get; set; }
+        public string Status { get; set; }
+        public DateTime SendDate { get; set; }= DateTime.Now;
+        public bool IsRead { get; set; } = true;
+    }
+}

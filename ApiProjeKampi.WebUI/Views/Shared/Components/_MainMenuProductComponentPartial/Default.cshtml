@@ -1,0 +1,82 @@
+﻿@model List<ApiProjeKampi.WebUI.Dtos.ProductDtos.ResultProductDto>
+<style>
+    /* Resimleri daha dengeli hale getirelim */
+    .menu-img {
+        width: 100%;
+        height: 220px; /* Yüksekliği biraz düşürdük */
+        object-fit: cover;
+        border-radius: 12px;
+        transition: transform 0.3s ease; /* Hover efekti için */
+    }
+
+    .menu-item {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        text-align: center;
+        padding: 15px;
+        transition: 0.3s;
+    }
+
+        /* Kartların üzerine gelince hafif bir gölge ve büyüme */
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+            .menu-item:hover .menu-img {
+                transform: scale(1.05);
+            }
+
+        .menu-item h4 {
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #37373f;
+        }
+
+        .menu-item .ingredients {
+            font-style: italic;
+            color: #8d8d9a;
+            font-size: 14px;
+            flex-grow: 1;
+        }
+
+        .menu-item .price {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ce1212; /* Yummy temasının ikonik kırmızısı */
+            margin-top: 10px;
+        }
+
+    /* Liste çok uzunsa container'a maksimum yükseklik ve scroll eklenebilir
+           Ancak modern webde genellikle sayfalama veya kategori filtresi tercih edilir */
+    #menu-items-container {
+        max-height: 1200px; /* İsteğe bağlı: alanı kısıtlar */
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding-right: 10px;
+    }
+</style>
+
+<div class="tab-content" data-aos="fade-up" data-aos-delay="200">
+    <div class="tab-pane fade active show" id="menu-starters">
+        <div class="tab-header text-center mb-5">
+            <p>Lezzet Yolculuğu</p>
+            <h3>Tüm Menü</h3>
+        </div>
+
+        <div class="row gy-5" id="menu-items-container">
+            @foreach (var x in Model)
+            {
+                <div class="col-lg-4 col-md-6 menu-item" data-category="@x.CategoryId">
+                    <a href="@x.ImageUrl" class="glightbox">
+                        <img src="@x.ImageUrl" class="menu-img img-fluid" alt="@x.Name" />
+                    </a>
+                    <h4>@x.Name</h4>
+                    <p class="ingredients">@x.Description</p>
+                    <p class="price">@x.Price.ToString("C2")</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

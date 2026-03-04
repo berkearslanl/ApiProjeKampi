@@ -1,0 +1,62 @@
+﻿@model GetMessageByIdDto
+@{
+    ViewData["Title"] = "AnswerMessageWithOpenAI";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+
+            <div class="d-flex align-items-center gap-2 mb-4">
+                <div>
+                    <h5 class="mb-0 fw-bold">Mesaj Detayı</h5>
+                    <small class="text-muted">Gelen mesaj ve AI yanıtı</small>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header d-flex align-items-center gap-2 bg-primary bg-opacity-10 border-bottom border-primary border-opacity-25">
+                    <span class="badge bg-primary rounded-circle p-2">
+                        <i class="bi bi-person-fill fs-6"></i>
+                    </span>
+                    <span class="fw-semibold text-primary">Kullanıcı Mesajı</span>
+                </div>
+                <div class="card-body py-4">
+                    <p class="mb-0 text-dark" style="white-space: pre-wrap; line-height: 1.7;">@Model.MessageDetail</p>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header d-flex align-items-center gap-2 bg-success bg-opacity-10 border-bottom border-success border-opacity-25">
+                    <span class="badge bg-success rounded-circle p-2">
+                        <i class="bi bi-lightning-fill fs-6"></i>
+                    </span>
+                    <span class="fw-semibold text-white">AI Otomatik Yanıt</span>
+                </div>
+                <div class="card-body py-4">
+                    @if (ViewBag.answerai != null)
+                    {
+                        <p class="mb-0 text-dark" style="white-space: pre-wrap; line-height: 1.7;">@ViewBag.answerai</p>
+                    }
+                    else
+                    {
+                        <p class="mb-0 text-muted fst-italic">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Henüz bir AI yanıtı oluşturulmadı.
+                        </p>
+                    }
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end mb-4">
+                <a asp-controller="Message" asp-action="SendAnswerMail" asp-route-id="@Model.MessageId"
+                   class="btn btn-primary d-flex align-items-center gap-2 px-4 py-2">
+                    <i class="bi bi-envelope-fill"></i>
+                    Cevabı Mail Olarak Gönder
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
